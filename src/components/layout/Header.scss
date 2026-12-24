@@ -1,0 +1,539 @@
+/* ==========================================
+   CAMPUS CALL INDIA — PREMIUM HEADER
+========================================== */
+
+.cci-header {
+  position: sticky;
+  top: 0;
+
+  width: 100%;
+
+  z-index: var(--z-header);
+
+  background: rgba(255, 255, 255, 0.97);
+
+  border-bottom:
+    1px solid rgba(203, 208, 223, 0.45);
+
+  @supports (backdrop-filter: blur(24px)) {
+    background: rgba(255, 255, 255, 0.82);
+
+    backdrop-filter: blur(24px) saturate(160%);
+
+    -webkit-backdrop-filter:
+      blur(24px) saturate(160%);
+  }
+
+  [hidden] {
+    display: none !important;
+  }
+
+  /* HEADER CONTAINER */
+
+  &__inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    min-width: 0;
+    min-height: var(--header-height);
+
+    gap: 22px;
+  }
+
+  /* BRAND */
+
+  &__brand {
+    display: inline-flex;
+    align-items: center;
+
+    gap: 10px;
+
+    flex-shrink: 0;
+  }
+
+  &__logo-wrap {
+    display: grid;
+    place-items: center;
+
+    width: 48px;
+    height: 48px;
+
+    flex-shrink: 0;
+
+    color: var(--primary);
+
+    background: #ffffff;
+
+    border: 1px solid var(--border);
+
+    border-radius: 13px;
+
+    overflow: hidden;
+
+    box-shadow: var(--shadow-xs);
+  }
+
+  &__logo {
+    width: 100%;
+    height: 100%;
+
+    object-fit: contain;
+  }
+
+  &__wordmark {
+    display: flex;
+    flex-direction: column;
+
+    gap: 3px;
+
+    white-space: nowrap;
+
+    strong {
+      color: var(--text-primary);
+
+      font-size: 22px;
+      font-weight: 750;
+
+      letter-spacing: -1px;
+      line-height: 1;
+    }
+
+    > span {
+      color: var(--primary);
+
+      font-size: 10px;
+      font-weight: 650;
+
+      letter-spacing: 3px;
+      line-height: 1.2;
+
+      text-transform: uppercase;
+    }
+  }
+
+  /* DESKTOP NAVIGATION */
+
+  &__nav {
+    display: flex;
+    align-items: center;
+
+    gap: 6px;
+  }
+
+  &__nav-link {
+    display: inline-flex;
+    align-items: center;
+
+    padding: 10px 13px;
+
+    color: var(--text-secondary);
+
+    border-radius: var(--radius-sm);
+
+    font-size: 14px;
+    font-weight: 550;
+
+    white-space: nowrap;
+
+    transition:
+      color var(--transition-base),
+      background var(--transition-base);
+
+    &.is-active {
+      color: var(--primary);
+
+      background: var(--primary-light);
+    }
+
+    @media (hover: hover) {
+      &:hover {
+        color: var(--primary);
+
+        background: var(--primary-light);
+      }
+    }
+  }
+
+  /* HEADER ACTIONS */
+
+  &__actions {
+    display: flex;
+    align-items: center;
+
+    gap: 10px;
+
+    flex-shrink: 0;
+  }
+
+  &__icon-button {
+    display: grid;
+    place-items: center;
+
+    flex-shrink: 0;
+
+    width: 44px;
+    height: 44px;
+
+    padding: 0;
+
+    color: var(--text-primary);
+
+    background: transparent;
+
+    border: 1px solid transparent;
+
+    border-radius: 12px;
+
+    transition:
+      color var(--transition-base),
+      background var(--transition-base),
+      transform var(--transition-base);
+
+    &[aria-expanded="true"] {
+      color: var(--primary);
+
+      background: var(--primary-light);
+    }
+
+    @media (hover: hover) {
+      &:hover {
+        color: var(--primary);
+
+        background: var(--primary-light);
+      }
+    }
+
+    &:active {
+      transform: scale(0.95);
+    }
+  }
+
+  &__login {
+    display: flex;
+    align-items: center;
+
+    gap: 7px;
+
+    padding: 8px 4px;
+
+    color: var(--text-primary);
+
+    font-size: 14px;
+    font-weight: 600;
+
+    white-space: nowrap;
+
+    transition: color var(--transition-base);
+
+    &:hover {
+      color: var(--primary);
+    }
+  }
+
+  &__cta {
+    min-height: 44px;
+
+    padding: 11px 19px;
+
+    font-size: 13px;
+
+    white-space: nowrap;
+
+    border-radius: var(--radius-full);
+  }
+
+  /* SEARCH PANEL */
+
+  &__search-panel {
+    position: absolute;
+    top: 100%;
+    inset-inline: 0;
+
+    padding-block: 24px;
+
+    background: var(--surface);
+
+    border-bottom: 1px solid var(--border);
+
+    box-shadow: var(--shadow-md);
+
+    animation: cci-header-reveal 220ms ease both;
+  }
+
+  &__search-form {
+    display: flex;
+    align-items: center;
+
+    gap: 14px;
+
+    width: 100%;
+    max-width: 780px;
+
+    margin-inline: auto;
+
+    padding: 8px 8px 8px 20px;
+
+    background: var(--background);
+
+    border: 1px solid var(--border);
+
+    border-radius: 18px;
+
+    &:focus-within {
+      border-color: var(--primary);
+
+      box-shadow:
+        0 0 0 4px rgba(70, 86, 232, 0.08);
+    }
+
+    > svg {
+      flex-shrink: 0;
+
+      color: var(--text-muted);
+    }
+
+    input {
+      flex: 1;
+
+      width: 100%;
+      min-width: 0;
+
+      padding: 12px 0;
+
+      color: var(--text-primary);
+
+      background: transparent;
+
+      border: none;
+      outline: none;
+
+      font-size: 16px;
+
+      &::placeholder {
+        color: var(--text-muted);
+      }
+    }
+
+    button {
+      flex-shrink: 0;
+    }
+  }
+
+  /* MOBILE DEFAULT STATE */
+
+  &__menu-toggle,
+  &__mobile-panel {
+    display: none;
+  }
+}
+
+/* HEADER ANIMATION */
+
+@keyframes cci-header-reveal {
+  from {
+    opacity: 0;
+
+    transform: translateY(-8px);
+  }
+
+  to {
+    opacity: 1;
+
+    transform: translateY(0);
+  }
+}
+
+/* ==========================================
+   TABLET & SMALL LAPTOPS
+========================================== */
+
+@media (max-width: 1200px) {
+  .cci-header {
+    &__nav,
+    &__login {
+      display: none;
+    }
+
+    &__menu-toggle {
+      display: grid;
+    }
+
+    &__mobile-panel {
+      display: block;
+
+      position: absolute;
+
+      top: 100%;
+      inset-inline: 0;
+
+      width: 100%;
+
+      max-height: calc(
+        100vh - var(--header-height)
+      );
+
+      max-height: calc(
+        100dvh - var(--header-height)
+      );
+
+      overflow-y: auto;
+
+      background: var(--surface);
+
+      border-bottom: 1px solid var(--border);
+
+      box-shadow: var(--shadow-lg);
+
+      animation: cci-header-reveal 220ms ease both;
+    }
+
+    &__mobile-nav {
+      display: flex;
+      flex-direction: column;
+
+      gap: 8px;
+
+      width: 100%;
+      max-width: 680px;
+
+      margin-inline: auto;
+
+      padding: 24px var(--container-padding) 30px;
+    }
+
+    &__mobile-link {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+
+      gap: 12px;
+
+      min-height: 54px;
+
+      padding: 16px 18px;
+
+      color: var(--text-primary);
+
+      background: var(--background);
+
+      border-radius: var(--radius-md);
+
+      font-size: 16px;
+      font-weight: 550;
+
+      svg {
+        flex-shrink: 0;
+
+        color: var(--text-muted);
+      }
+
+      &.is-active {
+        color: var(--primary);
+
+        background: var(--primary-light);
+
+        svg {
+          color: var(--primary);
+        }
+      }
+    }
+
+    &__mobile-actions {
+      display: grid;
+
+      grid-template-columns:
+        repeat(2, minmax(0, 1fr));
+
+      gap: 12px;
+
+      margin-top: 18px;
+    }
+  }
+}
+
+/* ==========================================
+   MOBILE RESPONSIVE
+========================================== */
+
+@media (max-width: 767px) {
+  .cci-header {
+    &__inner {
+      gap: 8px;
+    }
+
+    &__brand {
+      gap: 8px;
+    }
+
+    &__logo-wrap {
+      width: 40px;
+      height: 40px;
+
+      border-radius: 11px;
+    }
+
+    &__wordmark {
+      strong {
+        font-size: 19px;
+        letter-spacing: -0.8px;
+      }
+
+      > span {
+        font-size: 9px;
+      }
+    }
+
+    &__actions {
+      gap: 2px;
+    }
+
+    &__cta {
+      display: none;
+    }
+
+    &__search-panel {
+      padding-block: 16px;
+    }
+
+    &__search-form {
+      display: grid;
+
+      grid-template-columns:
+        auto minmax(0, 1fr);
+
+      gap: 12px;
+
+      padding: 14px;
+
+      button {
+        grid-column: 1 / -1;
+
+        width: 100%;
+      }
+    }
+  }
+}
+
+/* ==========================================
+   SMALL MOBILE DEVICES
+========================================== */
+
+@media (max-width: 380px) {
+  .cci-header {
+    &__logo-wrap {
+      width: 36px;
+      height: 36px;
+    }
+
+    &__wordmark {
+      strong {
+        font-size: 17px;
+      }
+    }
+
+    &__mobile-actions {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+}

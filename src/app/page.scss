@@ -1,0 +1,72 @@
+/* ==========================================
+   CAMPUS CALL INDIA
+   HOMEPAGE
+========================================== */
+
+.cci-home {
+  --hero-header-offset: var(--header-height);
+
+  width: 100%;
+  min-width: 0;
+  min-height: 100vh;
+
+  background: var(--background);
+
+  /* Dark glass navigation on homepage only */
+
+  > .cci-header {
+    background: rgba(12, 17, 30, 0.94);
+
+    border-bottom-color: transparent;
+
+    box-shadow: none;
+
+    @supports (backdrop-filter: blur(22px)) {
+      background: rgba(12, 17, 30, 0.65);
+
+      backdrop-filter: blur(22px);
+
+      -webkit-backdrop-filter: blur(22px);
+    }
+
+    .cci-header__wordmark {
+      strong {
+        color: #ffffff;
+      }
+
+      > span {
+        color: #cbd2ff;
+      }
+    }
+
+    .cci-header__nav-link {
+      color: rgba(255, 255, 255, 0.85);
+
+      &:hover,
+      &.is-active {
+        color: #ffffff;
+
+        background: rgba(255, 255, 255, 0.12);
+      }
+    }
+
+    .cci-header__icon-button {
+      color: #ffffff;
+
+      &:hover,
+      &[aria-expanded="true"] {
+        color: #ffffff;
+
+        background: rgba(255, 255, 255, 0.12);
+      }
+    }
+
+    .cci-header__login {
+      color: #ffffff;
+
+      &:hover {
+        color: #cbd2ff;
+      }
+    }
+  }
+}

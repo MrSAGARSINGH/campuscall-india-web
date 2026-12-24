@@ -1,0 +1,534 @@
+.cci-discovery-hero {
+  --discovery-primary: #4b50e6;
+
+  width: 100%;
+  min-width: 0;
+
+  padding: 20px 0 32px;
+
+  background:
+    radial-gradient(
+      ellipse at 85% 15%,
+      #e4e5ff 0%,
+      transparent 55%
+    ),
+    linear-gradient(
+      120deg,
+      #ffffff 0%,
+      #f6f7fc 50%,
+      #eff0ff 100%
+    );
+
+  border-bottom: 1px solid #e7e9ef;
+
+  &,
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  &__container {
+    width: min(100% - 80px, 1440px);
+    min-width: 0;
+    margin-inline: auto;
+  }
+
+  /* ==========================
+     BREADCRUMB
+  ========================== */
+
+  &__breadcrumb {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+
+    margin-bottom: 23px;
+
+    color: #777c8b;
+    font-size: 12px;
+
+    a {
+      color: inherit;
+      text-decoration: none;
+
+      &:hover {
+        color: var(--discovery-primary);
+      }
+    }
+
+    span {
+      color: var(--discovery-primary);
+      font-weight: 600;
+    }
+  }
+
+  /* ==========================
+     MAIN LAYOUT
+  ========================== */
+
+  &__layout {
+    display: grid;
+
+    grid-template-columns:
+      minmax(0, 1.15fr)
+      minmax(0, 0.85fr);
+
+    align-items: center;
+    gap: clamp(24px, 4vw, 65px);
+  }
+
+  &__content {
+    min-width: 0;
+
+    h1 {
+      margin: 0 0 13px;
+
+      color: #151722;
+      font-size: clamp(34px, 3.7vw, 58px);
+      font-weight: 750;
+
+      line-height: 1.12;
+      letter-spacing: -0.055em;
+
+      span {
+        display: block;
+        color: var(--discovery-primary);
+      }
+    }
+
+    p {
+      max-width: 490px;
+
+      margin: 0;
+
+      color: #717686;
+      font-size: 15px;
+      line-height: 1.65;
+    }
+  }
+
+  /* ==========================
+     SEARCH BAR
+  ========================== */
+
+  &__search {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+
+    width: min(100%, 580px);
+    min-width: 0;
+    min-height: 60px;
+
+    margin-top: 25px;
+    padding: 0 18px;
+
+    background: #ffffff;
+    border: 1px solid #e2e4ee;
+    border-radius: 17px;
+
+    box-shadow:
+      0 8px 24px rgba(43, 48, 94, 0.06);
+
+    transition:
+      border-color 0.25s ease,
+      box-shadow 0.25s ease;
+
+    > svg {
+      flex-shrink: 0;
+      color: var(--discovery-primary);
+    }
+
+    &:focus-within {
+      border-color: var(--discovery-primary);
+      box-shadow: 0 0 0 4px #e5e6ff;
+    }
+
+    input {
+      flex: 1;
+      min-width: 0;
+      width: 100%;
+      height: 58px;
+
+      border: none;
+      outline: none;
+
+      background: transparent;
+      color: #171923;
+
+      font-family: inherit;
+      font-size: 14px;
+
+      &::placeholder {
+        color: #858a97;
+      }
+
+      &::-webkit-search-cancel-button {
+        display: none;
+      }
+    }
+
+    button {
+      display: grid;
+      place-items: center;
+
+      width: 31px;
+      height: 31px;
+
+      padding: 0;
+      flex-shrink: 0;
+
+      border: 0;
+      border-radius: 50%;
+
+      background: #f1f2f6;
+      color: #646879;
+
+      cursor: pointer;
+    }
+  }
+
+  /* ==========================
+     BENTO CITY GALLERY
+  ========================== */
+
+  &__gallery {
+    display: grid;
+
+    grid-template-columns:
+      minmax(0, 1.1fr)
+      minmax(0, 0.9fr);
+
+    grid-template-rows: repeat(
+      2,
+      minmax(0, 1fr)
+    );
+
+    height: 245px;
+
+    gap: 10px;
+    min-width: 0;
+
+    > :first-child {
+      grid-row: span 2;
+    }
+  }
+
+  :is(button, a):focus-visible {
+    outline: 3px solid #7c80ff;
+    outline-offset: 4px;
+  }
+}
+
+/* ==========================
+   CITY IMAGE CARD
+========================== */
+
+.cci-discovery-city {
+  position: relative;
+  isolation: isolate;
+
+  display: block;
+
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+
+  padding: 0;
+
+  overflow: hidden;
+  border: 0;
+  border-radius: 19px;
+
+  background: #343854;
+  color: #fff;
+
+  font-family: inherit;
+  text-align: left;
+
+  cursor: pointer;
+
+  box-shadow:
+    0 8px 22px rgba(25, 30, 65, 0.07);
+
+  &__image {
+    z-index: -3;
+
+    object-fit: cover;
+    object-position: center;
+
+    transition:
+      transform 0.65s cubic-bezier(
+        0.2,
+        0.7,
+        0.2,
+        1
+      );
+  }
+
+  &__overlay {
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+
+    background: linear-gradient(
+      180deg,
+      transparent 20%,
+      rgba(15, 18, 29, 0.12) 40%,
+      rgba(15, 18, 29, 0.84) 100%
+    );
+  }
+
+  &__fallback {
+    position: absolute;
+    inset: 0;
+    z-index: -3;
+
+    display: grid;
+    place-items: center;
+
+    color: #c6c8f6;
+
+    background:
+      radial-gradient(
+        ellipse at top right,
+        #7274b7,
+        transparent
+      ),
+      linear-gradient(
+        140deg,
+        #2d304f,
+        #484c78
+      );
+  }
+
+  &__content {
+    position: absolute;
+    left: 13px;
+    right: 13px;
+    bottom: 12px;
+
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 7px;
+
+    strong {
+      min-width: 0;
+
+      font-size: 17px;
+      font-weight: 650;
+      line-height: 1.3;
+
+      letter-spacing: -0.02em;
+      overflow-wrap: anywhere;
+    }
+  }
+
+  &__arrow {
+    display: grid;
+    place-items: center;
+
+    flex-shrink: 0;
+
+    width: 29px;
+    height: 29px;
+
+    border-radius: 50%;
+
+    border: 1px solid
+      rgba(255, 255, 255, 0.35);
+
+    background: rgba(255, 255, 255, 0.16);
+
+    color: #fff;
+    backdrop-filter: blur(10px);
+
+    transition:
+      color 0.25s ease,
+      background-color 0.25s ease;
+  }
+
+  &:first-child {
+    .cci-discovery-city__content {
+      strong {
+        font-size: 24px;
+      }
+    }
+  }
+
+  &.is-active {
+    outline: 3px solid #4b50e6;
+    outline-offset: 2px;
+
+    .cci-discovery-city__arrow {
+      color: #4b50e6;
+      background: #fff;
+    }
+  }
+
+  @media (hover: hover) {
+    &:hover {
+      .cci-discovery-city__image {
+        transform: scale(1.08);
+      }
+
+      .cci-discovery-city__arrow {
+        background: #fff;
+        color: #4b50e6;
+      }
+    }
+  }
+}
+
+/* ==========================
+   TABLET
+========================== */
+
+@media (max-width: 1000px) {
+  .cci-discovery-hero {
+    &__container {
+      width: calc(100% - 48px);
+    }
+
+    &__layout {
+      gap: 22px;
+    }
+
+    &__gallery {
+      height: 210px;
+    }
+
+    &__content {
+      h1 {
+        font-size: 37px;
+      }
+
+      p {
+        font-size: 13px;
+      }
+    }
+  }
+}
+
+/* ==========================
+   MOBILE
+========================== */
+
+@media (max-width: 700px) {
+  .cci-discovery-hero {
+    padding: 17px 0 23px;
+
+    &__container {
+      width: calc(100% - 28px);
+    }
+
+    &__breadcrumb {
+      font-size: 11px;
+      margin-bottom: 17px;
+    }
+
+    &__layout {
+      grid-template-columns:
+        minmax(0, 1fr);
+
+      gap: 19px;
+    }
+
+    &__content {
+      h1 {
+        font-size: clamp(30px, 8vw, 39px);
+        margin-bottom: 10px;
+        line-height: 1.1;
+      }
+
+      p {
+        max-width: 330px;
+
+        font-size: 13px;
+        line-height: 1.65;
+      }
+    }
+
+    &__search {
+      min-height: 51px;
+
+      margin-top: 18px;
+      padding: 0 12px;
+
+      gap: 10px;
+
+      border-radius: 13px;
+
+      input {
+        height: 49px;
+        font-size: 16px;
+      }
+
+      > svg {
+        width: 19px;
+      }
+    }
+
+    &__gallery {
+      grid-template-columns:
+        repeat(3, minmax(0, 1fr));
+
+      grid-template-rows: minmax(0, 1fr);
+
+      height: 105px;
+      gap: 7px;
+
+      > :first-child {
+        grid-row: span 1;
+      }
+    }
+  }
+
+  .cci-discovery-city {
+    border-radius: 12px;
+
+    &__content {
+      left: 7px;
+      right: 7px;
+      bottom: 8px;
+
+      strong {
+        font-size: 11px;
+      }
+    }
+
+    &:first-child {
+      .cci-discovery-city__content {
+        strong {
+          font-size: 11px;
+        }
+      }
+    }
+
+    &__arrow {
+      width: 20px;
+      height: 20px;
+
+      svg {
+        width: 12px;
+        height: 12px;
+      }
+    }
+  }
+}
+
+/* ==========================
+   REDUCED MOTION
+========================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .cci-discovery-hero *,
+  .cci-discovery-hero *::before,
+  .cci-discovery-hero *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+}

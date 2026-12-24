@@ -1,0 +1,531 @@
+/* ==========================================
+   CAMPUS CALL INDIA
+   PREMIUM STREAM DISCOVERY
+========================================== */
+
+.cci-streams {
+  position: relative;
+
+  width: 100%;
+  min-width: 0;
+
+  padding-block: clamp(32px, 5vw, 76px);
+
+  background: var(--background);
+
+  /* ==========================================
+     SECTION HEADING
+  ========================================== */
+
+  &__heading {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+
+    gap: 22px;
+
+    margin-bottom: 30px;
+  }
+
+  &__heading-content {
+    min-width: 0;
+
+    h2 {
+      color: var(--text-primary);
+
+      font-size: clamp(28px, 3.2vw, 44px);
+
+      font-weight: 700;
+
+      letter-spacing: -0.045em;
+
+      line-height: 1.2;
+    }
+
+    p {
+      margin-top: 9px;
+
+      color: var(--text-muted);
+
+      font-size: 15px;
+
+      line-height: 1.65;
+    }
+  }
+
+  /* ==========================================
+     VIEW ALL LINK
+  ========================================== */
+
+  &__view-all {
+    display: inline-flex;
+    align-items: center;
+
+    flex-shrink: 0;
+
+    gap: 8px;
+
+    min-height: 42px;
+
+    color: var(--primary);
+
+    font-size: 14px;
+    font-weight: 650;
+
+    transition:
+      color var(--transition-base);
+
+    svg {
+      flex-shrink: 0;
+
+      transition:
+        transform var(--transition-base);
+    }
+
+    @media (hover: hover) {
+      &:hover {
+        color: var(--primary-hover);
+
+        svg {
+          transform: translateX(4px);
+        }
+      }
+    }
+  }
+
+  /* ==========================================
+     STREAM GRID
+  ========================================== */
+
+  &__grid {
+    display: grid;
+
+    grid-template-columns:
+      repeat(4, minmax(0, 1fr));
+
+    gap: 20px;
+
+    width: 100%;
+  }
+
+  /* ==========================================
+     PREMIUM STREAM CARD
+  ========================================== */
+
+  &__card {
+    --stream-color: #4656e8;
+    --stream-light: #eef0ff;
+
+    position: relative;
+
+    display: flex;
+    flex-direction: column;
+
+    min-width: 0;
+
+    padding: 7px;
+
+    background: var(--surface);
+
+    border: 1px solid var(--border);
+
+    border-radius: 21px;
+
+    box-shadow: var(--shadow-xs);
+
+    overflow: hidden;
+
+    transition:
+      transform var(--transition-slow),
+      border-color var(--transition-base),
+      box-shadow var(--transition-slow);
+
+    @media (hover: hover) {
+      &:hover {
+        transform: translateY(-5px);
+
+        border-color: var(--stream-color);
+
+        box-shadow: var(--shadow-md);
+
+        .cci-streams__image {
+          transform: scale(1.065);
+        }
+
+        .cci-streams__arrow {
+          color: #ffffff;
+
+          background: var(--stream-color);
+
+          transform: rotate(-5deg);
+        }
+      }
+    }
+
+    /* ==========================================
+       COLOR VARIATIONS
+    ========================================== */
+
+    &--indigo {
+      --stream-color: #4656e8;
+      --stream-light: #eef0ff;
+    }
+
+    &--purple {
+      --stream-color: #7950c4;
+      --stream-light: #f1eaff;
+    }
+
+    &--blue {
+      --stream-color: #2563c9;
+      --stream-light: #eaf3ff;
+    }
+
+    &--emerald {
+      --stream-color: #16815d;
+      --stream-light: #e8f8f1;
+    }
+
+    &--gold {
+      --stream-color: #936310;
+      --stream-light: #fff3df;
+    }
+
+    &--pink {
+      --stream-color: #b64d8c;
+      --stream-light: #fcebf5;
+    }
+
+    &--teal {
+      --stream-color: #117d83;
+      --stream-light: #e5f7f7;
+    }
+
+    &--rose {
+      --stream-color: #c13e56;
+      --stream-light: #ffedf1;
+    }
+  }
+
+  /* ==========================================
+     IMAGE CONTAINER
+  ========================================== */
+
+  &__image-wrap {
+    position: relative;
+
+    width: 100%;
+
+    aspect-ratio: 16 / 10;
+
+    min-width: 0;
+
+    overflow: hidden;
+
+    background: var(--stream-light);
+
+    border-radius: 15px;
+  }
+
+  &__image {
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+    object-position: center;
+
+    transition:
+      transform 700ms var(--ease-standard);
+  }
+
+  &__image-overlay {
+    position: absolute;
+    inset: 0;
+
+    background: linear-gradient(
+      180deg,
+      transparent 60%,
+      rgba(15, 23, 42, 0.12) 100%
+    );
+
+    pointer-events: none;
+  }
+
+  /* ==========================================
+     MISSING IMAGE FALLBACK
+  ========================================== */
+
+  &__fallback {
+    position: absolute;
+    inset: 0;
+
+    display: grid;
+    place-items: center;
+
+    background: var(--stream-light);
+
+    color: var(--stream-color);
+  }
+
+  /* ==========================================
+     CARD INFORMATION
+  ========================================== */
+
+  &__card-content {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    flex: 1;
+
+    min-width: 0;
+    min-height: 92px;
+
+    gap: 10px;
+
+    padding: 16px 12px;
+  }
+
+  &__details {
+    flex: 1;
+
+    min-width: 0;
+
+    h3 {
+      color: var(--text-primary);
+
+      font-size: 17px;
+
+      font-weight: 650;
+
+      letter-spacing: -0.025em;
+
+      line-height: 1.4;
+    }
+
+    p {
+      margin-top: 5px;
+
+      color: var(--text-muted);
+
+      font-size: 12px;
+
+      line-height: 1.5;
+    }
+  }
+
+  /* ==========================================
+     CARD INTERACTION ARROW
+  ========================================== */
+
+  &__arrow {
+    display: grid;
+    place-items: center;
+
+    flex-shrink: 0;
+
+    width: 38px;
+    height: 38px;
+
+    color: var(--stream-color);
+
+    background: var(--stream-light);
+
+    border-radius: 12px;
+
+    transition:
+      background var(--transition-base),
+      color var(--transition-base),
+      transform var(--transition-base);
+  }
+}
+
+/* ==========================================
+   TABLET RESPONSIVE
+========================================== */
+
+@media (max-width: 1024px) {
+  .cci-streams {
+    &__grid {
+      grid-template-columns:
+        repeat(3, minmax(0, 1fr));
+
+      gap: 14px;
+    }
+
+    &__card-content {
+      padding: 14px 10px;
+    }
+
+    &__details {
+      h3 {
+        font-size: 16px;
+      }
+    }
+  }
+}
+
+/* ==========================================
+   MOBILE RESPONSIVE
+========================================== */
+
+@media (max-width: 767px) {
+  .cci-streams {
+    padding-block: 28px;
+
+    /* SECTION HEADER */
+
+    &__heading {
+      align-items: flex-start;
+      flex-direction: column;
+
+      gap: 8px;
+
+      margin-bottom: 20px;
+    }
+
+    &__heading-content {
+      h2 {
+        font-size: 27px;
+
+        letter-spacing: -0.035em;
+      }
+
+      p {
+        margin-top: 6px;
+
+        font-size: 13px;
+
+        line-height: 1.6;
+      }
+    }
+
+    &__view-all {
+      font-size: 13px;
+
+      min-height: 32px;
+
+      svg {
+        width: 16px;
+        height: 16px;
+      }
+    }
+
+    /* MOBILE TWO-COLUMN GRID */
+
+    &__grid {
+      grid-template-columns:
+        repeat(2, minmax(0, 1fr));
+
+      gap: 10px;
+    }
+
+    /* COMPACT CARDS */
+
+    &__card {
+      padding: 5px;
+
+      border-radius: 16px;
+    }
+
+    &__image-wrap {
+      aspect-ratio: 16 / 11;
+
+      border-radius: 11px;
+    }
+
+    &__card-content {
+      align-items: flex-start;
+
+      min-height: 78px;
+
+      gap: 5px;
+
+      padding: 11px 6px 7px;
+    }
+
+    &__details {
+      h3 {
+        font-size: 13px;
+
+        font-weight: 650;
+
+        line-height: 1.4;
+      }
+
+      p {
+        margin-top: 4px;
+
+        font-size: 11px;
+
+        line-height: 1.5;
+      }
+    }
+
+    &__arrow {
+      width: 26px;
+      height: 26px;
+
+      border-radius: 8px;
+
+      svg {
+        width: 15px;
+        height: 15px;
+      }
+    }
+  }
+}
+
+/* ==========================================
+   SMALL MOBILE DEVICES
+========================================== */
+
+@media (max-width: 350px) {
+  .cci-streams {
+    &__grid {
+      gap: 8px;
+    }
+
+    &__card-content {
+      padding-inline: 5px;
+    }
+
+    &__details {
+      h3 {
+        font-size: 12px;
+      }
+
+      p {
+        font-size: 10px;
+      }
+    }
+
+    &__arrow {
+      width: 23px;
+      height: 23px;
+    }
+  }
+}
+
+/* ==========================================
+   REDUCED MOTION
+========================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .cci-streams {
+    &__card,
+    &__image,
+    &__arrow {
+      transition: none;
+    }
+
+    &__card:hover {
+      transform: none;
+
+      .cci-streams__image,
+      .cci-streams__arrow {
+        transform: none;
+      }
+    }
+  }
+}
